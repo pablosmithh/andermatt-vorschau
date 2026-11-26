@@ -4814,8 +4814,9 @@ three/build/three.module.js:
     gsap.to(".hero-bild .b2", { yPercent: -16, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
     gsap.to(".hero-text", { yPercent: -10, opacity: .25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
     gsap.to(".hero-linien", { yPercent: 14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-    gsap.from(".schritte li", { y: 60, opacity: 0, rotate: 2, stagger: .14, duration: .9, ease: "power3.out", scrollTrigger: { trigger: ".schritte", start: "top 82%" } });
-    gsap.from(".werte article", { y: 36, opacity: 0, stagger: .1, duration: .8, ease: "power3.out", scrollTrigger: { trigger: ".werte", start: "top 80%" } });
+    $$(".schritte li,.werte article").forEach((e) => (e.className = e.className.replace(/\brv\b/, "")));   // a entrada destes é do gsap; com .rv junto ficavam invisíveis
+    gsap.fromTo(".schritte li", { y: 60, opacity: 0, rotate: 2 }, { y: 0, opacity: 1, rotate: 0, stagger: .14, duration: .9, ease: "power3.out", scrollTrigger: { trigger: ".schritte", start: "top 82%" } });
+    gsap.fromTo(".werte article", { y: 36, opacity: 0 }, { y: 0, opacity: 1, stagger: .1, duration: .8, ease: "power3.out", scrollTrigger: { trigger: ".werte", start: "top 80%" } });
     gsap.from(".team img", { scale: .7, rotate: -8, duration: 1, ease: "back.out(1.4)", scrollTrigger: { trigger: ".team", start: "top 88%" } });
     const band = $(".band-in"), sk = gsap.quickTo(band, "skewX", { duration: .5, ease: "power3" }); ScrollTrigger.create({ onUpdate: (s) => sk(Math.max(-14, Math.min(14, s.getVelocity() / -160))) });
     ScrollTrigger.sort(); addEventListener("load", () => ScrollTrigger.refresh()); document.fonts?.ready.then(() => ScrollTrigger.refresh());
