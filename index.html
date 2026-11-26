@@ -326,6 +326,10 @@ html:not(.js) .intro,.intro.fertig{display:none}
 .mobil.tour-an{transform:translateY(140%)!important}
 @media (max-width:900px){.tour .buehne3d{inset:78px 0 318px 0}.tour-kopf{bottom:296px}.rail{bottom:322px}}
 @media (max-width:900px) and (max-height:700px){.tour .buehne3d{bottom:300px}.tour-kopf{bottom:278px}.rail{bottom:304px}}
+/* faixa gigante: letras cheias (o contorno mostrava os riscos internos da fonte) e altura que não corta o "y" */
+.wortband{padding-bottom:.1em}.wortband>div{line-height:1.2}
+.wortband span,.wortband span:nth-child(odd){-webkit-text-stroke:0;color:rgba(255,255,255,.07)}
+.wortband span:nth-child(even){color:rgba(0,191,255,.26)}
 </style>
 </head>
 <body>
