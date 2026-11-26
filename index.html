@@ -1,4 +1,4 @@
-<!-- Kinora · Andermatt Immo Facility GmbH · redesign v1 (26/11/2026). Textos e fotos do site atual deles (andermattfacility.ch); fotos com tratamento de nitidez; logo redesenhada. Alemão: revisar antes de enviar. -->
+<!-- Kinora · Andermatt Immo Facility GmbH · redesign v2 (26/11/2026). Textos e fotos do site atual deles (andermattfacility.ch); fotos com tratamento de nitidez; logo redesenhada. Alemão: revisar antes de enviar. -->
 <!doctype html>
 <html lang="de-CH">
 <head>
@@ -234,10 +234,103 @@ html:not(.js) .intro,.intro.fertig{display:none}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.runter span,.pkt::after{animation:none}}
 @media (max-width:620px){.pkt::before{inset:15px;box-shadow:0 0 0 3px rgba(255,255,255,.95),0 4px 10px rgba(10,42,67,.3)}.pkt.an::before{inset:13px}.pkt::after{inset:9px}}
+
+/* ===================== v2: mais movimento, menos genérico ===================== */
+.fortschritt{position:fixed;left:0;top:0;height:3px;width:100%;z-index:80;background:linear-gradient(90deg,var(--cyan),#7fdbff);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.cur{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1.5px solid rgba(0,191,255,.75);z-index:95;pointer-events:none;opacity:0;transition:opacity 200ms ease,width 220ms var(--ease-out),height 220ms var(--ease-out),margin 220ms var(--ease-out),background-color 220ms ease;mix-blend-mode:difference}
+.cur.an{opacity:1}.cur.gross{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(0,191,255,.18)}
+@media (pointer:coarse){.cur{display:none}}
+
+/* hero vivo */
+.hero-gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 900ms ease}.hero-gl.an{opacity:1}
+.hero-linien{color:rgba(127,219,255,.2)}
+.hero-bild{perspective:1200px}.hero-bild figure{will-change:transform}
+.gross .zeile>span{will-change:transform}
+.btn{position:relative;overflow:hidden}
+.btn-cyan::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 65%);transform:translateX(-120%);transition:transform 700ms var(--ease-out);pointer-events:none}
+.btn-cyan:hover::after{transform:translateX(120%)}
+
+/* faixa que corre */
+.band{background:var(--cyan);color:var(--nacht);overflow:hidden;padding:16px 0;transform:rotate(-1.2deg) scale(1.03);margin:-18px 0 0;position:relative;z-index:3;box-shadow:0 20px 40px -24px rgba(0,191,255,.7)}
+.band-in{display:flex;align-items:center;gap:26px;width:max-content;animation:band 46s linear infinite;font:500 clamp(17px,2vw,24px)/1 var(--disp);letter-spacing:.02em;white-space:nowrap}
+.band-in i{width:9px;height:9px;border-radius:2px;background:var(--nacht);transform:rotate(45deg);flex:none}
+@keyframes band{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.band-in,.wortband>div{animation:none}}
+
+/* brilho que segue o mouse nos cartões */
+.glut{position:relative;isolation:isolate}
+.glut::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(0,191,255,.22),rgba(0,191,255,0) 70%);opacity:0;transition:opacity 300ms ease;z-index:-1;pointer-events:none}
+.glut:hover::before{opacity:1}
+.pfeiler article{transform-style:preserve-3d;will-change:transform}
+.wort{display:inline-block}
+
+/* números */
+.zahlen{background:linear-gradient(150deg,var(--nacht),var(--marine));color:#fff;padding:clamp(56px,7vw,92px) 0}
+.zahlen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.zahlen-grid>div{border-left:1px solid rgba(127,219,255,.3);padding-left:22px}
+.zahlen b{display:flex;align-items:baseline;gap:10px;font:500 clamp(54px,7.4vw,104px)/1 var(--disp);letter-spacing:-.02em;color:var(--cyan);font-variant-numeric:tabular-nums}
+.zahlen b em{font:500 clamp(18px,2vw,26px)/1 var(--disp);font-style:normal;color:#fff}
+.zahlen-grid>div>span{display:block;margin-top:12px;color:rgba(255,255,255,.75);max-width:30ch}
+@media (max-width:760px){.zahlen-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* tour 3D em tela cheia, guiado pela rolagem */
+.gebaeude{padding:0;background:radial-gradient(80% 70% at 68% 46%,#17507c 0%,var(--marine) 45%,var(--nacht) 100%)}
+.tour{position:relative;height:100vh;height:100svh;overflow:hidden;color:#fff}
+.tour .buehne3d{position:absolute;inset:0 0 0 32%;min-height:0;aspect-ratio:auto;border-radius:0;background:none;box-shadow:none}
+.tour-kopf{position:absolute;left:var(--g);top:clamp(96px,14vh,140px);z-index:2;max-width:min(430px,30vw)}
+.tour-kopf .k{color:var(--cyan2)}.tour-h{margin:0;font:500 clamp(30px,3.6vw,54px)/1.05 var(--disp);letter-spacing:-.01em}
+.tour .tafel{position:absolute;left:var(--g);bottom:clamp(28px,7vh,70px);z-index:2;width:min(420px,31vw);background:rgba(255,255,255,.07);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 30px 60px -30px rgba(0,0,0,.6);border-radius:26px;padding:26px 26px 22px;color:#fff}
+.tafel-oben{display:flex;align-items:center;justify-content:space-between}
+.tour .tafel .ic{color:var(--cyan);font-size:40px}.tnr{font:500 54px/1 var(--disp);color:rgba(127,219,255,.28);font-variant-numeric:tabular-nums}
+.tour .tafel .k{color:var(--cyan2);margin:16px 0 6px}.tour .tafel h3{font-size:clamp(22px,2.2vw,28px)}.tour .tafel p{color:rgba(255,255,255,.78);margin:10px 0 18px;font-size:15px}
+.tour .chips{padding-top:18px;gap:6px}.tour .chips button{background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);min-height:32px;padding:0 11px;font-size:12px}
+.tour .chips button:hover{background:rgba(255,255,255,.16)}.tour .chips button[aria-selected=true]{background:var(--cyan);color:var(--nacht)}
+.tour .saison{left:auto;right:16px;top:96px;background:rgba(10,42,67,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tour .saison button{color:rgba(255,255,255,.7)}.tour .saison button[aria-pressed=true]{background:var(--cyan);color:var(--nacht)}
+.tour .hilfe{right:20px;bottom:14px;color:rgba(255,255,255,.5)}
+.tour .pkt span{background:#fff;color:var(--nacht)}.tour .pkt::before{box-shadow:0 0 0 4px rgba(255,255,255,.95),0 0 22px rgba(0,191,255,.8)}
+.tour .pkt.an::before{background:#fff;box-shadow:0 0 0 5px var(--cyan),0 0 26px rgba(0,191,255,.9)}
+.rail{position:absolute;right:18px;top:50%;transform:translateY(-50%);display:grid;gap:9px;z-index:2}
+.rail i{display:block;width:3px;height:16px;border-radius:2px;background:rgba(255,255,255,.22);transition:background-color 250ms ease,height 250ms var(--ease-out)}.rail i.an{background:var(--cyan);height:30px}
+@media (max-width:900px){
+  .tour .buehne3d{inset:84px 0 46% 0}
+  .tour-kopf{top:auto;bottom:calc(46% - 34px);left:16px;max-width:none}.tour-h{display:none}.tour-kopf .k{margin:0;font-size:11px}
+  .tour .tafel{left:12px;right:12px;bottom:16px;width:auto;padding:18px 18px 16px;border-radius:22px}
+  .tour .tafel .ic{font-size:32px}.tnr{font-size:40px}.tour .tafel .k{margin-top:10px}.tour .tafel p{font-size:14.5px;margin:8px 0 14px}
+  .tour .chips{display:none}.tour .tafel .btn{min-height:48px;width:100%}
+  .rail{right:auto;left:50%;top:auto;bottom:calc(46% - 8px);transform:translateX(-50%);display:flex;gap:6px}.rail i{width:14px;height:3px}.rail i.an{width:26px;height:3px}
+  .tour .saison{top:8px;right:12px}.tour .hilfe{display:none}
+}
+@media (max-width:900px) and (max-height:700px){.tour .buehne3d{bottom:52%}.tour-kopf{bottom:calc(52% - 30px)}.rail{bottom:calc(52% - 6px)}.tour .tafel p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+
+/* cartões de serviço com número */
+.karten{counter-reset:k}.karte-l{counter-increment:k;overflow:hidden}
+.karte-l::after{content:counter(k,decimal-leading-zero);position:absolute;right:18px;top:14px;font:500 40px/1 var(--disp);color:rgba(19,89,140,.1);transition:color 300ms ease,transform 400ms var(--ease-out)}
+.karte-l:hover::after{color:rgba(0,191,255,.5);transform:translateY(-3px)}
+.karte-l .ic{transition:transform 400ms var(--ease-out)}.karte-l:hover .ic{transform:translateY(-3px) scale(1.06)}
+
+/* galeria-filme: anda de lado com a rolagem */
+.galerie{overflow:hidden;padding-bottom:clamp(60px,8vw,110px)}
+.film{display:flex;gap:18px;padding-inline:var(--g);width:max-content;will-change:transform}
+.film figure{margin:0;position:relative;flex:none;height:min(62vh,540px);aspect-ratio:1;border-radius:26px;overflow:hidden;background:var(--eis)}
+.film .f-breit{aspect-ratio:1.75/1}
+.film img{width:112%;max-width:none;height:100%;object-fit:cover;will-change:transform}
+.film figcaption{position:absolute;left:16px;bottom:16px;max-width:calc(100% - 32px);display:flex;gap:10px;align-items:baseline;padding:10px 15px;border-radius:14px;background:rgba(10,42,67,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:500 14.5px/1.35 var(--body)}
+.film figcaption b{font:500 13px/1 var(--disp);color:var(--cyan)}
+@media (max-width:900px),(pointer:coarse){.film{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.film::-webkit-scrollbar{display:none}.film figure{height:auto;width:78vw;scroll-snap-align:center}.film .f-breit{width:86vw;aspect-ratio:1.3/1}.film img{width:100%}}
+
+/* faixa gigante antes do rodapé */
+.wortband{background:var(--nacht);overflow:hidden;padding:clamp(30px,5vw,60px) 0 0}
+.wortband>div{display:flex;gap:.6em;width:max-content;animation:band 60s linear infinite;font:500 clamp(64px,11vw,170px)/1 var(--disp);letter-spacing:-.02em;white-space:nowrap}
+.wortband span{color:transparent;-webkit-text-stroke:1.5px rgba(127,219,255,.4)}.wortband span:nth-child(odd){color:rgba(255,255,255,.06);-webkit-text-stroke:0}
+.mobil.tour-an{transform:translateY(140%)!important}
+@media (max-width:900px){.tour .buehne3d{inset:78px 0 318px 0}.tour-kopf{bottom:296px}.rail{bottom:322px}}
+@media (max-width:900px) and (max-height:700px){.tour .buehne3d{bottom:300px}.tour-kopf{bottom:278px}.rail{bottom:304px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
+<div class="fortschritt" id="fortschritt" aria-hidden="true"></div><div class="cur" id="cur" aria-hidden="true"></div>
 
 <!-- ícones (mesmo traço da logo) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -281,6 +374,7 @@ html:not(.js) .intro,.intro.fertig{display:none}
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="entwurf">ENTWURF · KINORA</div>
+  <canvas class="hero-gl" id="heroGl" aria-hidden="true"></canvas>
   <svg class="hero-linien" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M-20 760V520l260-76v316M120 470V80l420 184v496M560 760V400l220-64v424M700 350V150l300 130v480M1020 760V560l200-58"/></g></svg>
   <div class="wrap hero-grid">
     <div class="hero-text">
@@ -299,6 +393,8 @@ html:not(.js) .intro,.intro.fertig{display:none}
   <a class="runter" href="#warum" aria-label="Weiter nach unten"><span></span></a>
 </section>
 
+<div class="band" aria-hidden="true"><div class="band-in"><span>Wohnungsreinigung</span><i></i><span>Büroreinigung</span><i></i><span>Fensterreinigung</span><i></i><span>Immobilienunterhalt</span><i></i><span>Innenunterhalt</span><i></i><span>Aussenpflege</span><i></i><span>Winterdienst</span><i></i><span>Baureinigung</span><i></i><span>Abgabereinigung mit Garantie</span><i></i><span>Reinigungsabos</span><i></i><span>Räumungen</span><i></i><span>Wohnungsreinigung</span><i></i><span>Büroreinigung</span><i></i><span>Fensterreinigung</span><i></i><span>Immobilienunterhalt</span><i></i><span>Innenunterhalt</span><i></i><span>Aussenpflege</span><i></i><span>Winterdienst</span><i></i><span>Baureinigung</span><i></i><span>Abgabereinigung mit Garantie</span><i></i><span>Reinigungsabos</span><i></i><span>Räumungen</span><i></i></div></div>
+
 <!-- WARUM -->
 <section class="warum" id="warum"><div class="wrap">
   <div class="kopf rv"><span class="k">Warum Andermatt Immo Facility GmbH?</span><h2>Verlässlichkeit, Erfahrung und saubere Ergebnisse – darauf können Sie zählen.</h2></div>
@@ -309,26 +405,32 @@ html:not(.js) .intro,.intro.fertig{display:none}
   </div>
 </div></section>
 
+<!-- ZAHLEN -->
+<section class="zahlen"><div class="wrap zahlen-grid">
+  <div class="rv"><b><span data-zahl="2009" data-von="1990">2009</span></b><span>gegründet – modern und innovativ seit dem ersten Tag</span></div>
+  <div class="rv" style="--d:80ms"><b><span data-zahl="11">11</span></b><span>Leistungen aus einer Hand, vom Keller bis zum Dach</span></div>
+  <div class="rv" style="--d:160ms"><b><span data-zahl="jahre">17</span><em>Jahre</em></b><span>Erfahrung in Reinigung und Immobilienpflege</span></div>
+</div></section>
+
 <!-- RUNDGANG 3D -->
-<section class="gebaeude" id="gebaeude"><div class="wrap">
-  <div class="kopf rv"><span class="k">Ein Partner für die ganze Immobilie</span><h2>Vom Keller bis zum Dach. Tippen Sie auf Ihr Gebäude.</h2></div>
-  <div class="rundgang rv">
-    <div class="buehne3d" id="buehne3d">
-      <canvas id="g3d" role="img" aria-label="Interaktives 3D-Gebäude mit allen Leistungen der Andermatt Immo Facility"></canvas>
-      <div class="punkte" id="punkte"></div>
-      <div class="saison" role="group" aria-label="Jahreszeit"><button type="button" data-s="sommer" aria-pressed="true">Sommer</button><button type="button" data-s="winter" aria-pressed="false">Winter</button></div>
-      <p class="hilfe">Ziehen zum Drehen · Punkte antippen</p>
-      <img class="ersatz" src="midia/foto-02.webp" alt="" width="1000" height="1000">
-    </div>
-    <div class="tafel" id="tafel" aria-live="polite">
-      <svg class="ic"><use id="tIcon" href="#i-fenster"/></svg>
-      <span class="k" id="tKicker">Leistung 03 von 11</span>
-      <h3 id="tTitel">Fenster- und Rolllädenreinigung</h3>
-      <p id="tText">Saubere Fenster verschönern jedes Gebäude. Wir liefern streifenfreie Ergebnisse mit höchster Sorgfalt und Präzision.</p>
-      <a class="btn btn-blau" id="tBtn" href="#kontakt" data-leistung="Fenster- und Rolllädenreinigung">Diese Leistung anfragen<svg><use href="#i-pfeil"/></svg></a>
-      <div class="chips" id="chips" role="tablist" aria-label="Leistungen im Gebäude"></div>
-    </div>
+<section class="gebaeude" id="gebaeude"><div class="tour" id="tour">
+  <div class="buehne3d" id="buehne3d">
+    <canvas id="g3d" role="img" aria-label="Interaktives 3D-Gebäude mit allen Leistungen der Andermatt Immo Facility"></canvas>
+    <div class="punkte" id="punkte"></div>
+    <div class="saison" role="group" aria-label="Jahreszeit"><button type="button" data-s="sommer" aria-pressed="true">Sommer</button><button type="button" data-s="winter" aria-pressed="false">Winter</button></div>
+    <img class="ersatz" src="midia/foto-02.webp" alt="" width="1000" height="1000">
   </div>
+  <div class="tour-kopf"><span class="k">Ein Partner für die ganze Immobilie</span><p class="tour-h">Vom Keller bis zum Dach.</p></div>
+  <div class="tafel" id="tafel" aria-live="polite">
+    <div class="tafel-oben"><svg class="ic"><use id="tIcon" href="#i-wohnung"/></svg><span class="tnr" id="tNr">01</span></div>
+    <span class="k" id="tKicker">Leistung 01 von 11</span>
+    <h3 id="tTitel">Wohnungsreinigung</h3>
+    <p id="tText">Wir bieten eine gründliche Reinigung Ihrer Wohnung mit Liebe zum Detail – für ein Zuhause, das Komfort, Wohlbefinden und Sauberkeit vereint.</p>
+    <a class="btn btn-cyan" id="tBtn" href="#kontakt" data-leistung="Wohnungsreinigung">Diese Leistung anfragen<svg><use href="#i-pfeil"/></svg></a>
+    <div class="chips" id="chips" role="tablist" aria-label="Leistungen im Gebäude"></div>
+  </div>
+  <div class="rail" id="rail" aria-hidden="true"></div>
+  <p class="hilfe">Scrollen: Rundgang · Ziehen: drehen</p>
 </div></section>
 
 <!-- LEISTUNGEN -->
@@ -344,16 +446,17 @@ html:not(.js) .intro,.intro.fertig{display:none}
 </div></section>
 
 <!-- GALERIE -->
-<section class="galerie" id="galerie"><div class="wrap">
-  <div class="kopf rv"><span class="k">Im Einsatz</span><h2>Gründlich bis in die kleinsten Ecken.</h2></div>
-  <div class="raster">
-    <figure class="g-breit rv"><img src="midia/foto-top1.webp" alt="Zwei Mitarbeitende reinigen Fenster von der Hebebühne aus" loading="lazy" width="2048" height="600"><figcaption>Auch in luftiger Höhe: Scheibe für Scheibe.</figcaption></figure>
-    <figure class="rv"><img src="midia/foto-01.webp" alt="Mitarbeiter auf der Hebebühne an einer Fassade" loading="lazy" width="1000" height="1000"><figcaption>Gründlichkeit beginnt ganz oben.</figcaption></figure>
-    <figure class="rv" style="--d:80ms"><img src="midia/foto-03.webp" alt="Mitarbeiterin auf der Leiter reinigt ein Fenster" loading="lazy" width="1000" height="1000"><figcaption>Stufe für Stufe zur klaren Sicht.</figcaption></figure>
-    <figure class="rv" style="--d:160ms"><img src="midia/foto-02.webp" alt="Hebebühnen-Fahrzeug vor einem Bürogebäude" loading="lazy" width="1000" height="1000"><figcaption>Mit der Hebebühne an jede Fassade.</figcaption></figure>
-    <figure class="g-breit rv"><img src="midia/foto-top2.webp" alt="Bodenreinigung im Büro mit Reinigungsmaschine" loading="lazy" width="2048" height="600"><figcaption>Saubere Arbeitsplätze, Raum für Raum.</figcaption></figure>
+<section class="galerie" id="galerie">
+  <div class="wrap kopf"><span class="k">Im Einsatz</span><h2>Gründlich bis in die kleinsten Ecken.</h2></div>
+  <div class="film" id="film">
+    <figure class="f-breit"><img src="midia/foto-top1.webp" alt="Zwei Mitarbeitende reinigen Fenster von der Hebebühne aus" loading="lazy" width="2048" height="600"><figcaption><b>01</b>Auch in luftiger Höhe: Scheibe für Scheibe.</figcaption></figure>
+    <figure><img src="midia/foto-01.webp" alt="Mitarbeiter auf der Hebebühne an einer Fassade" loading="lazy" width="1000" height="1000"><figcaption><b>02</b>Gründlichkeit beginnt ganz oben.</figcaption></figure>
+    <figure><img src="midia/foto-03.webp" alt="Mitarbeiterin auf der Leiter reinigt ein Fenster" loading="lazy" width="1000" height="1000"><figcaption><b>03</b>Stufe für Stufe zur klaren Sicht.</figcaption></figure>
+    <figure><img src="midia/foto-04.webp" alt="Mitarbeiterin reinigt eine grosse Fensterscheibe" loading="lazy" width="1000" height="1000"><figcaption><b>04</b>Von Hand, bis jede Scheibe glänzt.</figcaption></figure>
+    <figure class="f-breit"><img src="midia/foto-top2.webp" alt="Bodenreinigung im Büro mit Reinigungsmaschine" loading="lazy" width="2048" height="600"><figcaption><b>05</b>Saubere Arbeitsplätze, Raum für Raum.</figcaption></figure>
+    <figure><img src="midia/foto-02.webp" alt="Hebebühnen-Fahrzeug vor einem Bürogebäude" loading="lazy" width="1000" height="1000"><figcaption><b>06</b>Mit der Hebebühne an jede Fassade.</figcaption></figure>
   </div>
-</div></section>
+</section>
 
 <!-- ÜBER UNS -->
 <section class="ueber" id="ueber"><div class="wrap ueber-grid">
@@ -411,6 +514,7 @@ html:not(.js) .intro,.intro.fertig{display:none}
 </div></section>
 </main>
 
+<div class="wortband" aria-hidden="true"><div><span>Reinigung mit Garantie</span><span>Andermatt Immo Facility</span><span>Reinigung mit Garantie</span><span>Andermatt Immo Facility</span></div></div>
 <footer class="fuss"><div class="wrap fuss-grid">
   <div><span class="logo-hell fuss-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -6 913.76 178" role="img" aria-label="Andermatt Immo Facility"><defs><clipPath id="c1-2"><rect x="-20" y="0" width="99999" height="100"/></clipPath><clipPath id="c2-2"><rect x="-20" y="0" width="99999" height="100"/></clipPath></defs>
   <g transform="translate(-14 -22) scale(1.96)"><g fill="none" stroke="#ffffff" stroke-width="4.6" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="butt">
@@ -4517,7 +4621,7 @@ three/build/three.module.js:
       return { id: l.id, el: b, p: new T.Vector3(a[0], a[1], a[2]), n: a.length > 3 ? new T.Vector3(a[3], a[4], a[5]).normalize() : null }; });
 
     /* ---------- câmera (órbita) ---------- */
-    const basis = new T.Vector3(.4, 6.2, 1.2), ziel = basis.clone(), zielSoll = basis.clone(); let az = .58, pol = 1.2, dist = 44, distBasis = 44, distSoll = 44, zuMensch = -1e9, wahl = null;
+    const basis = new T.Vector3(.4, 6.2, 1.2), ziel = basis.clone(), zielSoll = basis.clone(); const AZ = { wohnung: .3, buero: .52, fenster: .9, unterhalt: .62, innen: .22, aussen: .8, winter: .5, bau: 1.25, abgabe: .12, abo: .48, raeumung: -.6 }; let azSoll = .58; let az = .58, pol = 1.2, dist = 44, distBasis = 44, distSoll = 44, zuMensch = -1e9, wahl = null;
     const setCam = () => { cam.position.set(ziel.x + dist * Math.sin(pol) * Math.sin(az), ziel.y + dist * Math.cos(pol), ziel.z + dist * Math.sin(pol) * Math.cos(az)); cam.lookAt(ziel); };
     const tam = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
       const tv = Math.tan(T.MathUtils.degToRad(cam.fov / 2)); distBasis = Math.max(13 / tv, 15.5 / (tv * cam.aspect)) * .92 + 6; if (!wahl) distSoll = distBasis; if (dist === 44) dist = distSoll; pedir(); };
@@ -4536,7 +4640,7 @@ three/build/three.module.js:
       if (sk !== skZiel) { sk = RUHIG ? skZiel : cl(sk + Math.sign(skZiel - sk) * dt * 1.8); tinge(); mehr = true; }
       if (sk > 0 && !RUHIG) { const a = fg.attributes.position; for (let i = 0; i < N; i++) { let y = a.array[i * 3 + 1] - dt * (1.6 + (i % 7) * .18); if (y < 0) y += 24; a.array[i * 3 + 1] = y; a.array[i * 3] += Math.sin(t * .0007 + i) * dt * .25; } a.needsUpdate = true; }
       ziel.lerp(zielSoll, RUHIG ? 1 : Math.min(1, dt * 3.2)); dist += (distSoll - dist) * (RUHIG ? 1 : Math.min(1, dt * 3.2));
-      if (!RUHIG && performance.now() - zuMensch > 3500 && !wahl) az += (.58 + Math.sin(t / 5200) * .32 - az) * Math.min(1, dt * .6);
+      if (!RUHIG && performance.now() - zuMensch > 2500) { if (wahl) az += (azSoll + Math.sin(t / 3800) * .07 - az) * Math.min(1, dt * 2.2); else az += (.58 + Math.sin(t / 5200) * .32 - az) * Math.min(1, dt * .6); }
       setCam(); R.render(S, cam);
       const w = box.clientWidth, h = box.clientHeight;
       for (const p of punkte) { v.copy(p.p).project(cam); const x = (v.x * .5 + .5) * w, y = (-v.y * .5 + .5) * h; let ok = v.z < 1 && x > 8 && x < w - 8 && y > 8 && y < h - 8;
@@ -4546,18 +4650,20 @@ three/build/three.module.js:
     };
     tam(); tinge();
     return {
-      wahl(id, fokus = true) { wahl = fokus ? id : null; punkte.forEach((p) => p.el.classList.toggle("an", p.id === id)); const p = punkte.find((q) => q.id === id); if (p && fokus) { zielSoll.copy(basis).lerp(p.p, .34); distSoll = distBasis * .86; } pedir(); },
+      wahl(id, fokus = true) { wahl = fokus ? id : null; punkte.forEach((p) => p.el.classList.toggle("an", p.id === id)); const p = punkte.find((q) => q.id === id); if (p && fokus) { zielSoll.copy(basis).lerp(p.p, .5); distSoll = distBasis * .74; azSoll = AZ[id] ?? .58; zuMensch = -1e9; } pedir(); },
       saison(s) { saison = s; skZiel = s === "winter" ? 1 : 0; pedir(); },
       info: () => ({ saison, sk, wahl, dist: Math.round(dist), dreiecke: R.info.render.triangles, sichtbar: punkte.filter((p) => !p.el.classList.contains("weg")).length }),
     };
   };
 })();
 </script>
-<script>/* Andermatt Immo Facility · página: intro da logo, menu, entradas, Rundgang 3D, cartões de serviço, formulário (e-mail na prévia, php no site final), mapa sob clique */
+<script>/* Andermatt Immo Facility · v2: fundo vivo (shader), intro da logo, faixa, títulos que acendem, números que contam,
+   tour 3D em tela cheia guiado pela rolagem, galeria-filme, cartões com brilho, formulário (e-mail na prévia, php no site final) */
 (() => {
-  const RUHIG = matchMedia("(prefers-reduced-motion: reduce)").matches, TOQUE = matchMedia("(pointer: coarse)").matches, raiz = document.documentElement;
+  const RUHIG = matchMedia("(prefers-reduced-motion: reduce)").matches, TOQUE = matchMedia("(pointer: coarse)").matches;
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-  const MAIL = "andermattfacility@gmail.com";
+  const MAIL = "andermattfacility@gmail.com", G = window.gsap && window.ScrollTrigger && !RUHIG;
+  if (window.gsap && window.ScrollTrigger) { gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true }); }
 
   // os 11 serviços, com os textos do site atual deles
   const L = [
@@ -4575,39 +4681,91 @@ three/build/three.module.js:
   ];
   const ICON = { wohnung: "i-wohnung", buero: "i-buero", fenster: "i-fenster", unterhalt: "i-unterhalt", innen: "i-innen", aussen: "i-aussen", winter: "i-winter", bau: "i-bau", abgabe: "i-abgabe", abo: "i-abo", raeumung: "i-raeumung" };
 
-  /* cartões de serviço e opções do formulário */
-  $("#karten").innerHTML = L.map((l, i) => `<article class="karte-l rv" style="--d:${(i % 3) * 70}ms"><svg class="ic"><use href="#${ICON[l.id]}"/></svg><h3>${l.name}</h3><p>${l.text}</p><a href="#kontakt" data-leistung="${l.name}">Anfragen<svg><use href="#i-pfeil"/></svg></a></article>`).join("");
+  $("#karten").innerHTML = L.map((l, i) => `<article class="karte-l glut rv" style="--d:${(i % 3) * 70}ms"><svg class="ic"><use href="#${ICON[l.id]}"/></svg><h3>${l.name}</h3><p>${l.text}</p><a href="#kontakt" data-leistung="${l.name}">Anfragen<svg><use href="#i-pfeil"/></svg></a></article>`).join("");
   const sel = $("#fLeistung"); sel.innerHTML = `<option value="">Bitte wählen</option>` + L.map((l) => `<option>${l.name}</option>`).join("") + `<option>Mehrere Leistungen / Sonstiges</option>`;
+  $$(".pfeiler article,.hl,.schritte li").forEach((e) => e.classList.add("glut"));
 
   /* rolagem macia só com mouse */
   let lenis = null;
-  if (!RUHIG && !TOQUE && window.LenisMod) { lenis = new (LenisMod.default || LenisMod.Lenis || LenisMod)({ lerp: .11 }); if (window.ScrollTrigger) lenis.on("scroll", ScrollTrigger.update); const f = (t) => { lenis.raf(t); requestAnimationFrame(f); }; requestAnimationFrame(f); }
+  if (!RUHIG && !TOQUE && window.LenisMod) { lenis = new (LenisMod.default || LenisMod.Lenis || LenisMod)({ lerp: .1 }); if (window.ScrollTrigger) lenis.on("scroll", ScrollTrigger.update); const f = (t) => { lenis.raf(t); requestAnimationFrame(f); }; requestAnimationFrame(f); }
+  const rolaPara = (y) => (lenis ? lenis.scrollTo(y) : scrollTo({ top: y, behavior: RUHIG ? "auto" : "smooth" }));
   const zu = (el) => (lenis ? lenis.scrollTo(el, { offset: -80 }) : el.scrollIntoView({ behavior: RUHIG ? "auto" : "smooth" }));
   document.addEventListener("click", (e) => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute("href"); if (id.length < 2) return;
     if (a.dataset.dialog) { e.preventDefault(); $("#" + a.dataset.dialog).showModal(); return; }
     const d = document.querySelector(id); if (!d) return; e.preventDefault();
     if (a.dataset.leistung) { sel.value = a.dataset.leistung; sel.dispatchEvent(new Event("change")); }
-    zu(d); if (id === "#kontakt" && a.dataset.leistung) setTimeout(() => $("#fName").focus({ preventScroll: true }), RUHIG ? 0 : 700);
+    zu(d); if (id === "#kontakt" && a.dataset.leistung) setTimeout(() => $("#fName").focus({ preventScroll: true }), RUHIG ? 0 : 900);
   });
   $$("[data-zu]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
 
   /* entradas */
   { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }); $$(".rv").forEach((el) => io.observe(el)); }
 
-  /* menu claro depois do hero; barra do celular entre o hero e o formulário */
-  { const nav = $("#nav"), mob = $("#mobil"); let imHero = true, imForm = false;
-    new IntersectionObserver(([e]) => { imHero = e.isIntersecting; nav.classList.toggle("hell", !imHero); mob.classList.toggle("zeigen", !imHero && !imForm); }, { rootMargin: "-70px 0px 0px 0px", threshold: 0 }).observe($(".hero"));
-    new IntersectionObserver(([e]) => { imForm = e.isIntersecting; mob.classList.toggle("zeigen", !imHero && !imForm); }, { threshold: .1 }).observe($("#form")); }
+  /* menu claro fora das partes escuras; barra do celular some no hero, no tour e no formulário */
+  const mob = $("#mobil"), zustand = { hero: true, form: false, tour: false };
+  const barra = () => mob.classList.toggle("zeigen", !zustand.hero && !zustand.form && !zustand.tour);
+  { const nav = $("#nav"), dunkel = new Set();
+    const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? dunkel.add(e.target) : dunkel.delete(e.target))); nav.classList.toggle("hell", dunkel.size === 0); }, { rootMargin: "-40px 0px -92% 0px", threshold: 0 });
+    $$(".hero,.zahlen,.gebaeude,.highlights,.wortband,.fuss").forEach((s) => io.observe(s));
+    new IntersectionObserver(([e]) => { zustand.hero = e.isIntersecting; barra(); }, { rootMargin: "-70px 0px 0px 0px" }).observe($(".hero"));
+    new IntersectionObserver(([e]) => { zustand.form = e.isIntersecting; barra(); }, { threshold: .1 }).observe($("#form"));
+    new IntersectionObserver(([e]) => { zustand.tour = e.isIntersecting; barra(); }, { threshold: .35 }).observe($("#tour")); }
 
-  /* intro: o ícone se desenha, ganha o brilho e voa para o menu; depois o título sobe */
+  /* barra de progresso e anel que segue o mouse */
+  { const f = $("#fortschritt"); let pend = false; addEventListener("scroll", () => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; f.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`; }); }, { passive: true }); }
+  if (!TOQUE && !RUHIG && window.gsap) { const c = $("#cur"), x = gsap.quickTo(c, "x", { duration: .35, ease: "power3" }), y = gsap.quickTo(c, "y", { duration: .35, ease: "power3" });
+    addEventListener("pointermove", (e) => { c.classList.add("an"); x(e.clientX); y(e.clientY); c.classList.toggle("gross", !!e.target.closest?.("a,button,.pkt,select,input,textarea,.film figure")); }, { passive: true });
+    document.addEventListener("pointerleave", () => c.classList.remove("an")); }
+
+  /* brilho que segue o mouse nos cartões + leve inclinação nos pilares */
+  document.addEventListener("pointermove", (e) => { const k = e.target.closest?.(".glut"); if (!k) return; const r = k.getBoundingClientRect(); k.style.setProperty("--mx", `${e.clientX - r.left}px`); k.style.setProperty("--my", `${e.clientY - r.top}px`); }, { passive: true });
+  if (!TOQUE && G) $$(".pfeiler article").forEach((k) => { k.addEventListener("pointermove", (e) => { const r = k.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5; gsap.to(k, { rotateY: px * 7, rotateX: -py * 7, y: -4, transformPerspective: 900, duration: .4, ease: "power2.out" }); });
+    k.addEventListener("pointerleave", () => gsap.to(k, { rotateY: 0, rotateX: 0, y: 0, duration: .6, ease: "power3.out" })); });
+  /* botões magnéticos */
+  if (!TOQUE && G) $$(".hero .btn-cyan,.senden,.nav-cta .btn").forEach((b) => { b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .22, y: (e.clientY - r.top - r.height / 2) * .3, duration: .3, ease: "power2.out" }); });
+    b.addEventListener("pointerleave", () => gsap.to(b, { x: 0, y: 0, duration: .6, ease: "elastic.out(1,.5)" })); });
+
+  /* fundo vivo do hero: luz azul fluindo como reflexo em vidro (shader), segue o mouse */
+  const heroGL = () => {
+    const cv = $("#heroGl"); if (!window.THREE || RUHIG) return; let R; try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: "low-power" }); } catch (e) { return; } if (!R.getContext()) return;
+    const U = { t: { value: 0 }, r: { value: new THREE.Vector2(1, 1) }, m: { value: new THREE.Vector2(.72, .6) } }, sc = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: U, vertexShader: "void main(){gl_Position=vec4(position,1.);}", fragmentShader: `precision highp float;uniform float t;uniform vec2 r;uniform vec2 m;
+      float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+      float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return s;}
+      void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*1.5;
+        float q=fbm(p+vec2(t*.05,-t*.03));float w=fbm(p*1.4+q*1.9+vec2(-t*.04,t*.06));
+        vec3 c=mix(vec3(.039,.165,.263),vec3(.047,.227,.361),smoothstep(.2,.8,q));
+        c=mix(c,vec3(.075,.349,.549),smoothstep(.42,.95,w)*.85);
+        c+=vec3(0.,.749,1.)*smoothstep(.55,1.,w*q*2.3+.28*uv.x)*.2;
+        float d=distance(uv*vec2(r.x/r.y,1.),m*vec2(r.x/r.y,1.));c+=vec3(0.,.62,.92)*.2*exp(-d*d*7.);
+        float s=sin((uv.x+uv.y*.62)*17.+w*6.5+t*.22);c+=vec3(.55,.88,1.)*smoothstep(.982,1.,s)*.09;
+        c*=1.-.3*pow(length(uv-.5)*1.25,2.);gl_FragColor=vec4(c,1.);}` })));
+    const tam = () => { const b = cv.parentElement.getBoundingClientRect(), k = TOQUE ? .6 : .75; R.setPixelRatio(1); R.setSize(Math.round(b.width * k), Math.round(b.height * k), false); U.r.value.set(Math.round(b.width * k), Math.round(b.height * k)); };
+    tam(); new ResizeObserver(tam).observe(cv.parentElement);
+    let sicht = true, raf = 0, mx = .72, my = .6; const q = (t) => { raf = 0; if (!sicht || document.hidden) return; U.t.value = t / 1000; U.m.value.x += (mx - U.m.value.x) * .05; U.m.value.y += (my - U.m.value.y) * .05; R.render(sc, cam); raf = requestAnimationFrame(q); };
+    const anda = () => { if (!raf && sicht) raf = requestAnimationFrame(q); };
+    new IntersectionObserver(([e]) => { sicht = e.isIntersecting; anda(); }).observe(cv); document.addEventListener("visibilitychange", anda);
+    $(".hero").addEventListener("pointermove", (e) => { const b = cv.getBoundingClientRect(); mx = (e.clientX - b.left) / b.width; my = 1 - (e.clientY - b.top) / b.height; }, { passive: true });
+    anda(); cv.classList.add("an"); window.heroGl = { ok: true };
+  };
+  heroGL();
+
+  /* intro: o ícone se desenha, ganha o brilho e voa para o menu; depois o hero entra */
   const intro = $("#intro"), heroAn = () => {
     if (!window.gsap || RUHIG) return;
-    gsap.from(".hero .zeile>span", { yPercent: 110, duration: .9, ease: "power4.out", stagger: .1 });
-    gsap.from(".hero .chip,.hero .lead,.hero .ctas,.hero .vertrauen", { y: 18, opacity: 0, duration: .8, ease: "power3.out", stagger: .07, delay: .15 });
-    gsap.from(".hero-bild figure,.hero-bild .plakette", { y: 30, opacity: 0, scale: .97, duration: 1, ease: "power3.out", stagger: .1, delay: .1 });
+    gsap.from(".hero .zeile>span", { yPercent: 115, rotate: 4, duration: 1.1, ease: "power4.out", stagger: .12 });
+    gsap.from(".hero .chip,.hero .lead,.hero .ctas,.hero .vertrauen li", { y: 22, opacity: 0, duration: .9, ease: "power3.out", stagger: .07, delay: .25 });
+    gsap.fromTo(".hero-bild .b1", { clipPath: "inset(100% 0% 0% 0% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 28px)", duration: 1.3, ease: "power4.inOut", delay: .1 });
+    gsap.from(".hero-bild .b1 img", { scale: 1.35, duration: 1.8, ease: "power3.out", delay: .1 });
+    gsap.from(".hero-bild .b2", { x: -40, y: 40, opacity: 0, rotate: -6, duration: 1.1, ease: "power3.out", delay: .7 });
+    gsap.from(".hero-bild .plakette", { y: 30, opacity: 0, scale: .9, duration: .9, ease: "back.out(1.6)", delay: 1.05 });
+    $$(".hero-linien path").forEach((p) => { const l = p.getTotalLength(); gsap.fromTo(p, { strokeDasharray: l, strokeDashoffset: l }, { strokeDashoffset: 0, duration: 3.2, ease: "power2.inOut", delay: .2 }); });
     const gl = $(".glanz"), wisch = () => gsap.fromTo(gl, { xPercent: -80 }, { xPercent: 80, duration: 1.4, ease: "power2.inOut" });
-    gsap.delayedCall(1.2, wisch); setInterval(() => { if (!document.hidden && scrollY < innerHeight) wisch(); }, 9000);
+    gsap.delayedCall(1.9, wisch); setInterval(() => { if (!document.hidden && scrollY < innerHeight) wisch(); }, 8000);
+    if (!TOQUE) { const hb = $(".hero-bild"), rx = gsap.quickTo(hb, "rotateX", { duration: .8, ease: "power3" }), ry = gsap.quickTo(hb, "rotateY", { duration: .8, ease: "power3" });
+      $(".hero").addEventListener("pointermove", (e) => { ry((e.clientX / innerWidth - .5) * 9); rx(-(e.clientY / innerHeight - .5) * 7); }, { passive: true }); }
   };
   let gesehen = false; try { gesehen = sessionStorage.getItem("am-intro") === "1"; sessionStorage.setItem("am-intro", "1"); } catch (e) {}
   if (!window.gsap || RUHIG || gesehen) { intro.classList.add("fertig"); heroAn(); }
@@ -4623,33 +4781,56 @@ three/build/three.module.js:
       .to({}, { duration: .85 });
   }
 
-  /* leve parallax no hero e na galeria */
-  if (window.gsap && window.ScrollTrigger && !RUHIG) { gsap.registerPlugin(ScrollTrigger);
-    gsap.to(".hero-bild .b1 img", { yPercent: 8, scale: 1.06, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-    gsap.to(".hero-bild .b2", { yPercent: -14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } }); }
-
-  /* Rundgang 3D + painel */
-  { const tafel = $("#tafel"), chips = $("#chips"); let g3 = null, aktiv = "fenster";
-    chips.innerHTML = L.map((l) => `<button type="button" role="tab" data-id="${l.id}" aria-selected="false">${l.kurz}</button>`).join("");
-    const zeigen = (id, anim = true) => { const i = L.findIndex((l) => l.id === id), l = L[i]; aktiv = id;
-      $("#tIcon").setAttribute("href", "#" + ICON[id]); $("#tKicker").textContent = `Leistung ${String(i + 1).padStart(2, "0")} von ${L.length}`; $("#tTitel").textContent = l.name; $("#tText").textContent = l.text;
-      const b = $("#tBtn"); b.dataset.leistung = l.name; b.firstChild.textContent = "Diese Leistung anfragen";
-      chips.querySelectorAll("button").forEach((c) => c.setAttribute("aria-selected", String(c.dataset.id === id)));
-      if (anim && !RUHIG) { tafel.classList.remove("wechsel"); void tafel.offsetWidth; tafel.classList.add("wechsel"); }
-      g3?.wahl(id, anim); if (id === "winter") setSaison("winter"); };
-    chips.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) zeigen(b.dataset.id); });
+  /* TOUR 3D: a tela fica presa e a rolagem passa pelos 11 serviços; a câmera voa até cada um */
+  { const tafel = $("#tafel"), chips = $("#chips"), rail = $("#rail"), tour = $("#tour"); let g3 = null, aktiv = "wohnung", st = null;
+    chips.innerHTML = L.map((l) => `<button type="button" role="tab" data-id="${l.id}" aria-selected="false">${l.kurz}</button>`).join(""); rail.innerHTML = L.map(() => "<i></i>").join("");
     const sb = $$(".saison button"), setSaison = (s) => { sb.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.s === s))); g3?.saison(s); };
+    const zeigen = (id, anim = true) => { const i = L.findIndex((l) => l.id === id), l = L[i], vorher = aktiv; aktiv = id;
+      $("#tIcon").setAttribute("href", "#" + ICON[id]); $("#tNr").textContent = String(i + 1).padStart(2, "0"); $("#tKicker").textContent = `Leistung ${String(i + 1).padStart(2, "0")} von ${L.length}`; $("#tTitel").textContent = l.name; $("#tText").textContent = l.text;
+      $("#tBtn").dataset.leistung = l.name;
+      chips.querySelectorAll("button").forEach((c) => c.setAttribute("aria-selected", String(c.dataset.id === id))); [...rail.children].forEach((r, k) => r.classList.toggle("an", k === i));
+      if (anim && !RUHIG) { tafel.classList.remove("wechsel"); void tafel.offsetWidth; tafel.classList.add("wechsel"); }
+      g3?.wahl(id, true); if (id === "winter") setSaison("winter"); else if (vorher === "winter") setSaison("sommer"); };
+    const geh = (id) => { const i = L.findIndex((l) => l.id === id); if (st) rolaPara(st.start + (st.end - st.start) * i / (L.length - 1) + 2); else zeigen(id); };
+    chips.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) geh(b.dataset.id); });
     sb.forEach((b) => b.addEventListener("click", () => setSaison(b.dataset.s)));
-    const box = $("#buehne3d"), start = () => { if (!window.THREE || !window.GEBAEUDE) { box.classList.add("ohne"); return; } g3 = GEBAEUDE(box, $("#g3d"), $("#punkte"), L, (id) => zeigen(id)); window.g3 = g3; zeigen(aktiv, false); };
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); start(); } }, { rootMargin: "600px 0px" }); io.observe(box);
-    zeigen(aktiv, false); }
+    const box = $("#buehne3d"), start = () => { if (!window.THREE || !window.GEBAEUDE) { box.classList.add("ohne"); return; } g3 = GEBAEUDE(box, $("#g3d"), $("#punkte"), L, (id) => geh(id)); window.g3 = g3; if (g3) { g3.wahl(aktiv, true); if (aktiv === "winter") g3.saison("winter"); } };
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); start(); } }, { rootMargin: "700px 0px" }); io.observe(box);
+    zeigen(aktiv, false);
+    if (G) st = ScrollTrigger.create({ trigger: tour, start: "top top", end: () => "+=" + Math.round(innerHeight * 4.6), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: (s) => { const i = Math.round(s.progress * (L.length - 1)); if (L[i].id !== aktiv) zeigen(L[i].id); } });
+    window.tour = { st: () => st, aktiv: () => aktiv, geh }; }
+
+  /* galeria-filme: no computador a seção prende e as fotos andam de lado; no celular, desliza com o dedo */
+  if (G && !TOQUE && innerWidth > 900) { const film = $("#film"), weg = () => Math.max(0, film.scrollWidth - innerWidth);
+    const tw = gsap.to(film, { x: () => -weg(), ease: "none", scrollTrigger: { trigger: ".galerie", start: "top top", end: () => "+=" + weg(), pin: true, scrub: .6, anticipatePin: 1, invalidateOnRefresh: true } });
+    $$("#film img").forEach((im) => gsap.fromTo(im, { xPercent: -10 }, { xPercent: 0, ease: "none", scrollTrigger: { trigger: im.parentElement, containerAnimation: tw, start: "left right", end: "right left", scrub: true } })); }
+
+  /* títulos acendem palavra por palavra com a rolagem; parallax; faixa reage à velocidade (depois dos pinos, para as posições baterem) */
+  if (G) {
+    $$("main h2").forEach((h) => { h.innerHTML = h.textContent.split(" ").map((w) => `<span class="wort">${w}</span>`).join(" ");
+      gsap.fromTo(h.querySelectorAll(".wort"), { opacity: .13, y: 8 }, { opacity: 1, y: 0, stagger: .08, ease: "none", scrollTrigger: { trigger: h, start: "top 88%", end: "top 48%", scrub: .4 } }); });
+    gsap.to(".hero-bild .b1 img", { yPercent: 8, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(".hero-bild .b2", { yPercent: -16, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(".hero-text", { yPercent: -10, opacity: .25, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(".hero-linien", { yPercent: 14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.from(".schritte li", { y: 60, opacity: 0, rotate: 2, stagger: .14, duration: .9, ease: "power3.out", scrollTrigger: { trigger: ".schritte", start: "top 82%" } });
+    gsap.from(".werte article", { y: 36, opacity: 0, stagger: .1, duration: .8, ease: "power3.out", scrollTrigger: { trigger: ".werte", start: "top 80%" } });
+    gsap.from(".team img", { scale: .7, rotate: -8, duration: 1, ease: "back.out(1.4)", scrollTrigger: { trigger: ".team", start: "top 88%" } });
+    const band = $(".band-in"), sk = gsap.quickTo(band, "skewX", { duration: .5, ease: "power3" }); ScrollTrigger.create({ onUpdate: (s) => sk(Math.max(-14, Math.min(14, s.getVelocity() / -160))) });
+    ScrollTrigger.sort(); addEventListener("load", () => ScrollTrigger.refresh()); document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  }
+  /* números que contam */
+  { const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); const el = e.target, bis = el.dataset.zahl === "jahre" ? new Date().getFullYear() - 2009 : +el.dataset.zahl, von = +(el.dataset.von || 0);
+      if (RUHIG) { el.textContent = bis; return; } const t0 = performance.now(), d = 1500; const f = (t) => { const k = Math.min(1, (t - t0) / d), o = 1 - Math.pow(1 - k, 4); el.textContent = Math.round(von + (bis - von) * o); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }), { threshold: .6 });
+    $$("[data-zahl]").forEach((e) => { if (e.dataset.zahl === "jahre") e.textContent = new Date().getFullYear() - 2009; io.observe(e); }); }
 
   /* mapa: só depois do clique (privacidade) */
   $("#karteLaden").addEventListener("click", () => { const f = document.createElement("iframe"); f.title = "Karte: Andermatt Immo Facility GmbH, Solothurn"; f.loading = "lazy"; f.referrerPolicy = "no-referrer-when-downgrade";
     f.src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10841.734255984406!2d7.520510624973545!3d47.208098315557365!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4791d7f095b97347%3A0x96a90ee6548d13a9!2zNDUwMCBTb2xldXJhLCBTdcOtw6dh!5e0!3m2!1sde!2sch!4v1781720784201!5m2!1sde!2sch";
     $("#karte").replaceChildren(f); });
 
-  /* formulário: monta a mensagem; prévia = abre o e-mail; site final (data-modus="php") = envia para php/sendmail.php deles */
+  /* formulário: prévia = abre o e-mail; site final (data-modus="php") = envia para php/sendmail.php deles */
   { const form = $("#form"), fe = $("#fFehler"), toast = $("#toast"); let tt;
     const melde = (t, s) => { toast.innerHTML = `<b>${t}</b>${s}`; toast.classList.add("an"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("an"), 5200); };
     { const d = new Date(); d.setDate(d.getDate() + 1); $("#fTermin").min = d.toISOString().slice(0, 10); }
@@ -4661,14 +4842,11 @@ three/build/three.module.js:
       if (!tel && !mail) { fehlt.push("Telefon oder E-Mail"); $("#fTel").setAttribute("aria-invalid", "true"); }
       if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { fehlt.push("eine gültige E-Mail-Adresse"); $("#fMail").setAttribute("aria-invalid", "true"); }
       if (fehlt.length) { fe.textContent = `Bitte ergänzen Sie noch: ${fehlt.join(", ")}.`; form.querySelector("[aria-invalid=true]")?.focus(); return; }
-      const leistung = v("#fLeistung") || "Reinigung", t = v("#fTermin"), termin = t ? t.split("-").reverse().join(".") : "";
-      const betreff = `Anfrage: ${leistung} – ${name}`;
+      const leistung = v("#fLeistung") || "Reinigung", t = v("#fTermin"), termin = t ? t.split("-").reverse().join(".") : "", betreff = `Anfrage: ${leistung} – ${name}`;
       const opt = (c, x) => (c ? [x] : []), nachricht = v("#fText");
       const text = ["Guten Tag", "", `Ich interessiere mich für: ${leistung}`, "", `Name: ${name}`, ...opt(tel, `Telefon: ${tel}`), ...opt(mail, `E-Mail: ${mail}`), ...opt(v("#fOrt"), `Objekt: ${v("#fOrt")}`), ...opt(termin, `Wunschtermin: ${termin}`),
         ...opt(nachricht, ""), ...opt(nachricht, `Nachricht:\n${nachricht}`), "", "Freundliche Grüsse", name].join("\n");
-      if (form.dataset.modus === "php") {
-        Object.entries({ name, phone: tel, email: mail, subject: betreff, message: text }).forEach(([k, val]) => (form.querySelector(`input[type=hidden][name=${k}]`).value = val));
-        HTMLFormElement.prototype.submit.call(form); return; }
+      if (form.dataset.modus === "php") { Object.entries({ name, phone: tel, email: mail, subject: betreff, message: text }).forEach(([k, val]) => (form.querySelector(`input[type=hidden][name=${k}]`).value = val)); HTMLFormElement.prototype.submit.call(form); return; }
       window.anfrageOeffnen(`mailto:${MAIL}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text)}`);
       melde("E-Mail wird geöffnet", "Ihre Anfrage ist vorbereitet. Tippen Sie in Ihrem E-Mail-Programm auf Senden.");
     });
