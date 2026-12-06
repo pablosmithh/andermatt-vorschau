@@ -855,7 +855,18 @@ p{margin:0 0 1em}
       .from(".protokoll", { x: 40, opacity: 0, duration: 1.1, ease: "expo.out" }, 0.35)
       .from(".lupe .glas", { scale: 0.4, opacity: 0, duration: 0.8, ease: "back.out(1.6)", stagger: 0.09 }, 0.5)
       .from(".lupe .ltext", { opacity: 0, duration: 0.6, ease: "power2.out", stagger: 0.09 }, 0.75);
-    intro = G.to(o, { x: geo.W < 700 ? 20 : 81, duration: 1.8, delay: 1.0, ease: "sine.inOut", onUpdate: () => setzeX(o.x) });
+    intro = G.to(o, { x: geo.W < 700 ? 20 : 81, duration: 1.8, delay: 1.0, ease: "sine.inOut", onUpdate: () => setzeX(o.x),
+      onComplete: () => {
+        /* Hinweis: solange niemand zieht, schiebt die Linie alle paar Sekunden kurz an und zurück */
+        const hin = () => {
+          if (held.classList.contains("gezogen") || document.hidden) return;
+          const b = { x: X }, w = geo.W < 700 ? 16 : -12;
+          intro = G.timeline({ onUpdate: () => setzeX(b.x) })
+            .to(b, { x: X + w, duration: 0.9, ease: "sine.inOut" })
+            .to(b, { x: X, duration: 1.1, ease: "sine.inOut" });
+        };
+        const t = setInterval(() => { if (held.classList.contains("gezogen")) clearInterval(t); else hin(); }, 4200);
+      } });
   } else setzeX(geo.W < 700 ? 20 : 81);
 
   /* =====================================================================
@@ -894,16 +905,24 @@ p{margin:0 0 1em}
   /* ---------- Fuss-Siegel: Schlusskontrolle über das Logo (einmal beim Erscheinen) ---------- */
   const siegel = $("#siegel"), sgLogo = $(".sg-logo");
   if (siegel) {
-    const fertigSG = () => { siegel.classList.remove("zieht"); siegel.classList.add("glanz", "fertig"); };
     if (RM || !G) { sgLogo.style.setProperty("--x", 0); siegel.classList.add("fertig"); }
     else {
-      const io = new IntersectionObserver((es) => {
-        if (!es.some((e) => e.isIntersecting)) return; io.disconnect();
-        const o = { x: 100 }; siegel.classList.add("zieht");
-        G.to(o, { x: -2, duration: 1.1, ease: "sine.inOut", onUpdate: () => sgLogo.style.setProperty("--x", o.x.toFixed(2)), onComplete: fertigSG });
-      }, { threshold: 0.15 });
+      /* läuft jedes Mal, wenn das Logo gut sichtbar wird (nicht hinter der Handy-Leiste), und auf Tippen */
+      let lauf = null;
+      const ziehSG = () => {
+        if (lauf) lauf.kill();
+        const o = { x: 100 }; sgLogo.style.setProperty("--x", 100);
+        siegel.classList.remove("glanz", "fertig"); void sgLogo.offsetWidth; siegel.classList.add("zieht");
+        lauf = G.to(o, { x: -2, duration: 1.9, delay: 0.25, ease: "sine.inOut", onUpdate: () => sgLogo.style.setProperty("--x", o.x.toFixed(2)),
+          onComplete: () => { siegel.classList.remove("zieht"); siegel.classList.add("glanz", "fertig"); lauf = null; } });
+      };
+      let drin = false;
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting && !drin) { drin = true; ziehSG(); } else if (!e.isIntersecting) drin = false;
+      }), { rootMargin: "0px 0px -28% 0px", threshold: 0.9 });
       io.observe(sgLogo);
-      sgLogo.addEventListener("pointerenter", () => { if (!siegel.classList.contains("fertig")) return; siegel.classList.remove("glanz"); void sgLogo.offsetWidth; siegel.classList.add("glanz"); });
+      sgLogo.addEventListener("click", ziehSG);
+      sgLogo.style.cursor = "pointer";
     }
   }
 
