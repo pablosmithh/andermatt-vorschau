@@ -1,0 +1,164 @@
+@font-face{font-family:"Instrument Serif";font-weight:400;src:url(InstrumentSerif-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Hanken Grotesk";font-weight:400 600;src:url(HankenGrotesk-400.woff2) format("woff2");font-display:swap}
+:root{
+  --tinte:#0D3C60; --nacht:#07131D; --papier:#F2F0EA; --papier2:#E8E4DA; --blau:#13598C; --wasser:#00BFFF;
+  --grau:#3F5262; --grau-d:#B3C3CF; --linie:rgba(13,60,96,.22);
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Hanken Grotesk",system-ui,sans-serif;
+  --aus:cubic-bezier(.16,1,.3,1); --sinus:cubic-bezier(.5,0,.5,1);
+  --rand:clamp(20px,4.6vw,76px); --aviso:30px;
+  --putz:url(img/putz2.webp); --aussen:url(img/putz-aussen3.webp); --laub:url(img/laub2.webp);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--tinte);font:400 18px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;font-synthesis:none}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:400}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+figure{margin:0}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:100%;max-width:1520px;margin:0 auto;padding:0 var(--rand)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:#fff;padding:10px 14px}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--wasser);outline-offset:3px;border-radius:3px}
+.aviso{height:var(--aviso);display:flex;align-items:center;justify-content:center;background:var(--nacht);color:#cfe0ec;font:500 14px/1 var(--sans)}
+.gross{font-family:var(--serif);font-size:clamp(46px,6.6vw,118px);line-height:.94;letter-spacing:-.018em;text-wrap:balance}
+.gross-text{font-family:var(--serif);font-size:clamp(25px,2.2vw,36px);line-height:1.14}
+.quelle{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0}
+
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:12px 24px;border:0;border-radius:8px;background:var(--tinte);color:#fff;font:600 17px/1.15 var(--sans);text-decoration:none;cursor:pointer;transition:background .35s var(--aus),transform .35s var(--aus)}
+.knopf svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .5s var(--aus)}
+.knopf:hover{background:var(--blau)}.knopf:hover svg{transform:translateX(5px)}.knopf:active{transform:scale(.975)}
+
+/* Kopfzeile */
+.nav{position:fixed;top:var(--aviso);left:0;right:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px;height:76px;padding:0 var(--rand);transition:background .45s,color .45s,top .35s var(--aus),height .35s var(--aus),transform .5s var(--aus)}
+.nav.dunkel{color:#fff}
+.nav.fest{top:0;height:66px}
+.nav.papier{background:rgba(242,240,234,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.nav.papier.dunkel{background:rgba(7,19,29,.86)}
+.marke{position:relative;display:flex;align-items:center;min-height:44px;justify-self:start}
+.marke img{height:33px;width:auto;transition:opacity .4s}
+.logo-weiss{position:absolute;left:0;opacity:0}
+.nav.dunkel .logo-weiss{opacity:1}.nav.dunkel .logo-blau{opacity:0}
+.wege{display:flex;gap:clamp(18px,2.4vw,40px)}
+.wege a{position:relative;font:500 16px/1 var(--sans);text-decoration:none;padding:15px 0}
+.wege a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--aus)}
+.wege a:hover::after,.wege a.aktiv::after{transform:scaleX(1)}
+.ruf{justify-self:end;display:flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;font:600 17px/1 var(--sans);font-variant-numeric:tabular-nums}
+.ruf svg,.bl-ruf svg,.direkt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
+
+/* 1 · DIE ABNAHME */
+.palco{position:relative;background:#b98a5c}
+.js .palco{height:600svh}
+.buehne{position:relative;height:100svh;min-height:540px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;background:#c9b8a4}
+.js .buehne{position:sticky;top:0}
+.grund{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.lage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.welt{position:absolute;left:0;top:0;width:2528px;height:1696px;transform-origin:0 0;pointer-events:none}
+.wand{position:absolute;left:770px;width:970px;margin:0;text-align:center;font-family:var(--serif);color:var(--tinte);letter-spacing:-.02em;mix-blend-mode:multiply}
+.wand-1{top:640px;font-size:222px;line-height:.86}
+.wand-1 span{display:block;overflow:hidden;margin:0 -.1em -.2em}
+.wand-1 i{font-style:normal;display:block;padding:.06em .1em .2em;word-spacing:.05em}
+/* auf den Putz gemalt: Licht vom Fenster in der Farbe, Korn der Wand in der Deckung */
+.farbe{color:var(--tinte);-webkit-text-fill-color:transparent;background:linear-gradient(98deg,#155180 0,#0c3b5f 40%,#082b47 100%);-webkit-background-clip:text;background-clip:text;-webkit-mask:var(--putz) 0 0/300px 300px;mask:var(--putz) 0 0/300px 300px}
+.wand-3 .farbe{display:block;padding-bottom:.1em}
+.js .wand-1 i{transform:translateY(118%);transition:transform 1.25s var(--aus)}
+.js .wand-1 span:nth-child(2) i{transition-delay:.16s}
+.js.offen .wand-1 i{transform:none}
+.wand-2{top:486px;left:728px;visibility:hidden;mix-blend-mode:normal}
+.wand-gross{font-size:158px;line-height:.88;mix-blend-mode:multiply}
+.wand-klein{font:400 34px/1.35 var(--sans);letter-spacing:0;max-width:900px;margin:46px auto 0;pointer-events:auto}
+.wand-klein a{text-underline-offset:.18em;text-decoration-thickness:1.5px;display:inline-block;padding:14px 0}
+.ruhig .seite{opacity:1}
+.wand-3{top:476px;left:828px;font-size:188px;line-height:.88;visibility:hidden}
+.tuecher{position:absolute;inset:0;pointer-events:none}
+.wz{position:absolute;left:0;top:0;height:auto;max-width:none;opacity:0;filter:drop-shadow(-10px 16px 12px rgba(40,22,8,.34));will-change:transform}
+#wz2{filter:drop-shadow(-12px 14px 10px rgba(30,20,10,.3))}
+.js .buehne:not(.nah){cursor:ew-resize}
+.korn{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.1;background-size:220px 220px}
+.seite{position:absolute;left:0;top:0;font:600 18px/1 var(--sans);color:#082b47;padding:9px 13px;background:#fbf8f1;border-radius:3px;box-shadow:0 1px 2px rgba(52,24,6,.28),0 8px 16px -6px rgba(52,24,6,.4);opacity:0;pointer-events:none;white-space:nowrap}
+#seiteN::before,#seiteV::after{content:"";display:inline-block;width:.46em;height:.46em;border:solid currentColor;border-width:2px 0 0 2px;transform:rotate(-45deg);margin:0 .5em .1em .1em}
+#seiteV::after{border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 .1em .1em .5em}
+.symbol{position:absolute;right:16px;bottom:calc(var(--aviso) + 14px);font:500 14px/1 var(--sans);color:#fff;background:rgba(34,24,14,.56);padding:5px 8px;border-radius:2px;pointer-events:none}
+.links .symbol{right:auto;left:16px}
+.ruhe{display:none}
+
+/* Klemmbrett */
+.brett{position:absolute;z-index:1;left:0;top:0;width:var(--bw,430px);aspect-ratio:1120/1566;font-size:calc(var(--bw,430px)/24.6);line-height:1.42;transform-origin:50% 40%;filter:drop-shadow(4px 5px 4px rgba(52,24,6,.34)) drop-shadow(30px 24px 24px rgba(52,24,6,.38));cursor:default;touch-action:pan-y}
+.js .brett{transform:translateY(200vh)}
+.brett-bild{position:absolute;inset:0;width:100%;height:100%;filter:sepia(.12) saturate(1.12) brightness(1.07)}
+.blaetter{position:absolute;left:5.89%;top:12.77%;width:87.86%;height:80.59%;perspective:calc(var(--bw,430px)*3.4);perspective-origin:50% 30%}
+.blatt{position:absolute;inset:0;transform-origin:50% 0;transform:rotateX(calc(var(--f,0)*178deg));background:linear-gradient(114deg,rgba(255,238,208,0) 16%,rgba(255,232,190,.62) 27%,rgba(255,226,180,.5) 55%,rgba(255,236,206,0) 69%),linear-gradient(rgba(255,243,224,.42),rgba(255,240,218,.3)),url(img/blatt.webp) 0 0/100% 100%;-webkit-mask:linear-gradient(#000,#000);mask:none}
+.blatt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,10,.05),rgba(30,20,10,.42));opacity:calc(var(--f,0)*(1 - var(--f,0))*3.2);pointer-events:none}
+.bl-innen{position:absolute;inset:5.2% 6.5% 5% 6.5%;display:flex;flex-direction:column;align-items:flex-start;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bl-kopf{display:flex;justify-content:space-between;width:100%;font-weight:600;font-size:max(14px,.92em);padding-bottom:.6em;border-bottom:1.5px solid var(--tinte);margin-bottom:1.1em}
+.bl-titel{font-family:var(--serif);font-size:3.3em;line-height:.92;letter-spacing:-.018em;text-wrap:balance}
+.bl-klein{font-size:2.35em;line-height:.98}
+.bl-text{margin:.85em 0 1.2em;font-size:1.06em}
+.bl-zitat{font-family:var(--serif);font-size:1.72em;line-height:1.1;margin:.8em 0 .55em;text-wrap:balance}
+.bl-quelle{font-size:max(15px,1em);font-weight:500;color:var(--tinte)}
+.bl-punkte{margin-top:1.1em;width:100%;font-weight:500}
+.bl-punkte li{display:flex;align-items:center;gap:.7em;min-height:1.95em}
+.bl-punkte svg{width:1.5em;height:1.28em;overflow:visible;flex:none;border-bottom:1.5px solid var(--linie)}
+.bl-punkte path{fill:none;stroke:#1c4fa0;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .4s var(--sinus)}
+.bl-punkte .an path{stroke-dashoffset:0}
+.blatt .knopf{width:100%;font-size:max(16px,1em);padding:12px 14px}
+.bl-ruf{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;margin-top:4px;font-weight:600;text-decoration:none;font-variant-numeric:tabular-nums}
+.bl-io{margin-top:auto;width:100%;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1.5px solid var(--linie);font-weight:500;padding-bottom:.4em;position:relative;height:5.4em}
+.hand path{fill:none;stroke:#1c4fa0;stroke-width:5.2;stroke-linecap:round;stroke-linejoin:round}
+.bl-io .hand{position:absolute;right:2%;bottom:.35em;width:8.6em;height:auto;overflow:visible}
+.unterschrift{margin-top:auto;width:100%;font-size:max(14px,.88em);color:var(--grau);position:relative;padding-top:6.2em}
+.unterschrift span{display:block;border-top:1.5px solid var(--linie);padding-top:.45em}
+.unterschrift .hand{position:absolute;left:0;bottom:1.7em;width:15.5em;height:auto;overflow:visible}
+.unterschrift .hand path{stroke-width:4.2}
+.stift{position:absolute;left:0;top:0;transform-origin:8.1% 85.5%;max-width:none;height:auto;opacity:0;pointer-events:none;transition:opacity .35s}
+.stift.schreibt{opacity:1}
+.stift-s{filter:brightness(0) sepia(1) blur(calc(var(--bw,430px)*.009))}.stift-s.schreibt{opacity:.27}
+.chaves{position:absolute;right:-11%;bottom:1%;width:42%;height:auto;opacity:0;transform:translate(30%,-150%) rotate(38deg);filter:drop-shadow(7px 9px 7px rgba(38,20,6,.42));pointer-events:none;transition:transform .8s cubic-bezier(.3,1.25,.5,1),opacity .2s}
+.chaves.da{opacity:1;transform:rotate(-14deg)}
+
+/* ohne Bewegung */
+.ruhig .palco{height:auto}
+.ruhig .buehne{height:auto;min-height:0;overflow:visible;background:var(--papier);display:grid;grid-template-columns:1fr;gap:28px;padding-bottom:40px}
+.ruhig .grund{position:relative;height:72svh}
+.ruhig .lage,.ruhig .tuecher,.ruhig .seite,.ruhig .stift,.ruhig .chaves,.ruhig .wand-3,.ruhig .buehne>.sr{display:none}
+.ruhig .welt{position:relative;width:auto;height:auto;padding:0 var(--rand)}
+.ruhig .wand{position:static;width:auto;visibility:visible;text-align:left;font-size:clamp(56px,10vw,150px)}
+.ruhig .wand-2{margin-top:30px}.ruhig .wand-gross{font-size:clamp(38px,6vw,84px)}.ruhig .wand-klein{font-size:18px;margin:16px 0 0}
+.ruhig .brett{position:relative;margin:0 auto;--bw:min(440px,92vw)}
+.ruhig .blatt:not([data-b="0"]){display:none}
+.ruhig .ruhe{display:grid;gap:26px;padding:10px var(--rand) 60px;background:var(--papier)}
+.ruhig .ruhe figure{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ruhig .ruhe figcaption{grid-column:1/-1;font-weight:600}
+
+@media (max-aspect-ratio:95/100){
+  .wand-1{font-size:214px;top:652px;left:884px;width:840px;text-align:left}
+  .wand-2{top:600px;left:773px}.wand-klein{font-size:40px;max-width:800px;margin-top:20px}
+  .wand-gross{font-size:150px}
+  .wand-3{left:818px;font-size:174px}
+  .bl-innen{inset:3.4% 8% 0 8%}
+  .bl-klein{font-size:1.95em}
+  .bl-titel{font-size:2.5em}.bl-klein{font-size:1.9em}
+  .bl-kopf{margin-bottom:.7em;padding-bottom:.45em}
+  .bl-zitat{font-size:1.5em;margin:.45em 0 .35em}
+  .bl-text{margin:.5em 0 .8em;font-size:1em}
+  .bl-io{position:absolute;right:0;top:1.5em;width:7.4em;height:4.4em;border:0}.bl-io .hand{width:6.7em}
+  .bl-io span{display:none}
+  .bl-punkte{display:flex;flex-wrap:wrap;gap:0 1.1em;margin-top:.55em;font-size:.96em}
+  .bl-punkte li{gap:.4em}.bl-punkte svg{width:1.15em;height:1em}
+  .unterschrift{position:absolute;left:0;top:15.1em;padding-top:4.6em}.unterschrift .hand{width:11.6em}
+  .symbol{bottom:auto;top:0;right:10px}
+  .seite{font-size:15px;padding:7px 9px}#seiteN::before,#seiteV::after{display:none}
+  .chaves{bottom:auto;top:30%;right:-2%;width:32%}
+}
+@media (max-width:900px){
+  :root{--aviso:28px}
+  body{font-size:17px}
+  .wege{display:none}
+  .nav{grid-template-columns:1fr auto;height:66px;gap:12px}
+  .nav.fest{height:60px}
+  .marke img{height:28px}
+}
